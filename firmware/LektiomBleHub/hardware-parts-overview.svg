@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Lektiom BLE attendance hub hardware parts</title>
+  <desc id="description">A labelled visual overview of the ESP32, battery, charging module, boost converter, LEDs, switch and project box.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eff6ff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0f172a" flood-opacity=".16"/></filter>
+    <style>
+      .title{font:700 46px Arial,sans-serif;fill:#0f172a}.subtitle{font:400 22px Arial,sans-serif;fill:#475569}.label{font:700 23px Arial,sans-serif;fill:#0f172a}.note{font:400 17px Arial,sans-serif;fill:#475569}.card{fill:#fff;stroke:#cbd5e1;stroke-width:2}.pin{fill:#d4a72c}.pcb{fill:#123b63}.wire{stroke:#64748b;stroke-width:3;fill:none}.small{font:600 15px Arial,sans-serif;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="800" y="70" text-anchor="middle" class="title">Lektiom BLE Attendance Hub — Hardware Parts</text>
+  <text x="800" y="106" text-anchor="middle" class="subtitle">Portable ESP32 Bluetooth Low Energy attendance beacon</text>
+
+  <!-- ESP32 -->
+  <g filter="url(#shadow)"><rect x="72" y="165" width="420" height="275" rx="22" class="card"/></g>
+  <text x="282" y="205" text-anchor="middle" class="label">1. ESP32 DevKit V1</text>
+  <text x="282" y="232" text-anchor="middle" class="note">BLE hub and controller</text>
+  <rect x="183" y="260" width="198" height="125" rx="9" class="pcb"/>
+  <rect x="220" y="273" width="124" height="62" rx="5" fill="#aeb9c8"/>
+  <text x="282" y="311" text-anchor="middle" style="font:700 17px Arial;fill:#334155">ESP-WROOM-32</text>
+  <rect x="247" y="344" width="70" height="20" rx="3" fill="#1e293b"/>
+  <g class="pin"><rect x="169" y="270" width="14" height="12"/><rect x="169" y="292" width="14" height="12"/><rect x="169" y="314" width="14" height="12"/><rect x="169" y="336" width="14" height="12"/><rect x="169" y="358" width="14" height="12"/><rect x="381" y="270" width="14" height="12"/><rect x="381" y="292" width="14" height="12"/><rect x="381" y="314" width="14" height="12"/><rect x="381" y="336" width="14" height="12"/><rect x="381" y="358" width="14" height="12"/></g>
+  <rect x="270" y="383" width="25" height="15" rx="3" fill="#d1d5db"/>
+
+  <!-- Battery -->
+  <g filter="url(#shadow)"><rect x="590" y="165" width="420" height="275" rx="22" class="card"/></g>
+  <text x="800" y="205" text-anchor="middle" class="label">2. 3.7 V 18650 Li-ion Battery</text>
+  <text x="800" y="232" text-anchor="middle" class="note">Rechargeable portable power source</text>
+  <g transform="translate(690 270) rotate(-12 110 45)"><rect x="0" y="0" width="220" height="90" rx="44" fill="#b084cc"/><rect x="202" y="30" width="28" height="30" rx="5" fill="#d7dce5"/><rect x="20" y="18" width="145" height="54" rx="25" fill="#d8b4fe" opacity=".38"/><text x="105" y="42" text-anchor="middle" class="small">Li-ion 18650</text><text x="105" y="64" text-anchor="middle" class="small">3.7 V</text></g>
+
+  <!-- TP4056 -->
+  <g filter="url(#shadow)"><rect x="1108" y="165" width="420" height="275" rx="22" class="card"/></g>
+  <text x="1318" y="205" text-anchor="middle" class="label">3. TP4056 Type-C Module</text>
+  <text x="1318" y="232" text-anchor="middle" class="note">Battery charging and protection</text>
+  <rect x="1225" y="265" width="187" height="112" rx="7" fill="#0b63b6"/>
+  <rect x="1282" y="250" width="73" height="26" rx="7" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+  <rect x="1243" y="332" width="18" height="18" fill="#e5e7eb"/><rect x="1274" y="332" width="18" height="18" fill="#e5e7eb"/><rect x="1343" y="332" width="18" height="18" fill="#e5e7eb"/><rect x="1375" y="332" width="18" height="18" fill="#e5e7eb"/>
+  <circle cx="1264" cy="288" r="9" fill="#ef4444"/><circle cx="1289" cy="288" r="9" fill="#22c55e"/>
+  <text x="1260" y="367" text-anchor="middle" style="font:700 12px Arial;fill:#fff">OUT−</text><text x="1284" y="367" text-anchor="middle" style="font:700 12px Arial;fill:#fff">B−</text><text x="1352" y="367" text-anchor="middle" style="font:700 12px Arial;fill:#fff">B+</text><text x="1385" y="367" text-anchor="middle" style="font:700 12px Arial;fill:#fff">OUT+</text>
+
+  <!-- MT3608 -->
+  <g filter="url(#shadow)"><rect x="72" y="500" width="420" height="290" rx="22" class="card"/></g>
+  <text x="282" y="540" text-anchor="middle" class="label">4. MT3608 Boost Converter</text>
+  <text x="282" y="567" text-anchor="middle" class="note">Raises battery supply to 5 V</text>
+  <rect x="174" y="600" width="216" height="120" rx="7" fill="#1266b7"/>
+  <circle cx="292" cy="660" r="39" fill="#334155"/><text x="292" y="668" text-anchor="middle" style="font:700 20px Arial;fill:#d1d5db">220</text>
+  <rect x="205" y="618" width="48" height="42" rx="4" fill="#1d4ed8"/><rect x="340" y="616" width="26" height="70" rx="5" fill="#4b5563"/>
+  <text x="190" y="711" style="font:700 13px Arial;fill:#fff">VIN−</text><text x="345" y="711" style="font:700 13px Arial;fill:#fff">VOUT+</text>
+
+  <!-- LEDs -->
+  <g filter="url(#shadow)"><rect x="590" y="500" width="420" height="290" rx="22" class="card"/></g>
+  <text x="800" y="540" text-anchor="middle" class="label">5. Status LEDs and Resistors</text>
+  <text x="800" y="567" text-anchor="middle" class="note">Red: low battery · Blue: BLE activity · Green: charging</text>
+  <g transform="translate(662 616)"><circle cx="0" cy="0" r="32" fill="#ef4444"/><path d="M-11 31v65M11 31v65" class="wire"/><text x="0" y="124" text-anchor="middle" class="note">Red</text></g>
+  <g transform="translate(800 616)"><circle cx="0" cy="0" r="32" fill="#3b82f6"/><path d="M-11 31v65M11 31v65" class="wire"/><text x="0" y="124" text-anchor="middle" class="note">Blue</text></g>
+  <g transform="translate(938 616)"><circle cx="0" cy="0" r="32" fill="#22c55e"/><path d="M-11 31v65M11 31v65" class="wire"/><text x="0" y="124" text-anchor="middle" class="note">Green</text></g>
+  <rect x="692" y="720" width="67" height="13" rx="4" fill="#d4a72c"/><rect x="841" y="720" width="67" height="13" rx="4" fill="#d4a72c"/><text x="800" y="767" text-anchor="middle" class="note">Current-limiting resistors</text>
+
+  <!-- enclosure -->
+  <g filter="url(#shadow)"><rect x="1108" y="500" width="420" height="290" rx="22" class="card"/></g>
+  <text x="1318" y="540" text-anchor="middle" class="label">6. Switch and ABS Project Box</text>
+  <text x="1318" y="567" text-anchor="middle" class="note">Power control and safe enclosure</text>
+  <rect x="1195" y="620" width="245" height="104" rx="14" fill="#1f2937"/><rect x="1268" y="590" width="100" height="55" rx="8" fill="#111827"/><path d="M1290 600h56v35h-56z" fill="#dc2626"/><text x="1318" y="756" text-anchor="middle" class="note">ABS enclosure with rocker switch</text>
+</svg>

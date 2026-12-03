@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960">
+  <style>
+    text { font-family: Arial, sans-serif; fill: #172033; }
+    .title { font-size: 30px; font-weight: 700; } .sub { font-size: 17px; fill:#44546b; }
+    .box { fill:#fff; stroke:#1e3a5f; stroke-width:3; rx:16; } .power { stroke:#d62828; stroke-width:5; fill:none; }
+    .ground { stroke:#202830; stroke-width:5; fill:none; } .signal { stroke:#1266c5; stroke-width:4; fill:none; }
+    .note { fill:#fff7e6; stroke:#d97706; stroke-width:2; rx:10; } .label { font-size:18px; font-weight:700; }
+    .small { font-size:15px; } .pin { font-size:16px; font-weight:700; }
+  </style>
+  <rect width="1400" height="960" fill="#f5f8fc"/>
+  <text x="55" y="55" class="title">Lektiom ESP32 BLE Hub — Safe Wiring Diagram</text>
+  <text x="55" y="84" class="sub">Red = low battery · Green = USB charger connected · Blue = BLE connection confirmed</text>
+
+  <rect x="55" y="160" width="190" height="130" class="box"/><text x="80" y="202" class="label">18650 Li-ion cell</text><text x="80" y="235" class="small">Use holder or tabbed cell</text><text x="80" y="265" class="pin">+ / −</text>
+  <rect x="350" y="145" width="220" height="170" class="box"/><text x="386" y="187" class="label">TP4056 + protection</text><text x="386" y="216" class="small">B+ B−: battery</text><text x="386" y="240" class="small">OUT+ OUT−: load</text><text x="386" y="267" class="small">IN+ IN−: USB-C 5 V</text>
+  <rect x="680" y="175" width="165" height="105" class="box"/><text x="705" y="215" class="label">Power switch</text><text x="704" y="244" class="small">in series with +</text>
+  <rect x="935" y="145" width="200" height="170" class="box"/><text x="970" y="187" class="label">MT3608 boost</text><text x="970" y="217" class="small">IN+ / IN−</text><text x="970" y="243" class="small">OUT+ = 5.0 V</text><text x="970" y="270" class="small">OUT− = GND</text>
+  <rect x="1170" y="115" width="190" height="260" class="box"/><text x="1200" y="158" class="label">ESP32 DevKit</text><text x="1200" y="190" class="pin">VIN / 5V</text><text x="1200" y="218" class="pin">GND</text><text x="1200" y="254" class="pin">GPIO 25: blue</text><text x="1200" y="282" class="pin">GPIO 27: red</text><text x="1200" y="318" class="pin">GPIO 34: battery</text>
+
+  <path d="M245 205 H350" class="power"/><text x="270" y="192" class="small">B+ → B+</text>
+  <path d="M245 267 H310 V289 H350" class="ground"/><text x="270" y="287" class="small">B− → B−</text>
+  <path d="M570 205 H680" class="power"/><text x="585" y="192" class="small">OUT+</text>
+  <path d="M845 205 H935" class="power"/><text x="865" y="192" class="small">switched +</text>
+  <path d="M570 285 H935" class="ground"/><text x="710" y="307" class="small">OUT− → IN− (common ground)</text>
+  <path d="M1135 215 H1170" class="power"/><text x="1115" y="203" class="small">5 V</text>
+  <path d="M1135 280 H1150 V218 H1170" class="ground"/>
+
+  <rect x="70" y="475" width="355" height="190" class="note"/><text x="92" y="510" class="label">Green: charging / USB input</text><text x="92" y="541" class="small">TP4056 IN+ (USB 5 V) → 1 kΩ →</text><text x="92" y="565" class="small">green LED long leg (+)</text><text x="92" y="589" class="small">green short leg (−) → TP4056 IN−</text><text x="92" y="624" class="small">Lights whenever USB charging cable is connected.</text>
+  <rect x="505" y="475" width="350" height="190" class="note"/><text x="527" y="510" class="label">Blue: BLE connected</text><text x="527" y="541" class="small">GPIO 25 → 330 Ω → blue long leg (+)</text><text x="527" y="566" class="small">blue short leg (−) → ESP32 GND</text><text x="527" y="622" class="small">Solid while a phone has a BLE connection.</text>
+  <rect x="935" y="475" width="390" height="190" class="note"/><text x="957" y="510" class="label">Red: low battery (needs 2×100 kΩ)</text><text x="957" y="541" class="small">GPIO 27 → 330 Ω → red long leg (+)</text><text x="957" y="566" class="small">red short leg (−) → ESP32 GND</text><text x="957" y="598" class="small">Battery+ → 100 kΩ → GPIO 34 → 100 kΩ → GND</text><text x="957" y="628" class="small">Never wire Battery+ directly to GPIO 34.</text>
+
+  <path d="M425 550 H470 V267 H350" class="power"/><path d="M425 589 H470 V289 H350" class="ground"/>
+  <path d="M855 550 H1060 V254 H1170" class="signal"/><path d="M855 566 H1100 V218 H1170" class="ground"/>
+  <path d="M935 550 H1090 V282 H1170" class="signal"/><path d="M935 566 H1100 V218 H1170" class="ground"/>
+  <path d="M570 285 V765 H910" class="ground"/><path d="M245 205 V740 H700" class="power"/><path d="M700 740 V765 H910" class="signal"/><text x="720" y="728" class="small">battery divider</text>
+  <rect x="70" y="740" width="1210" height="145" class="note"/><text x="94" y="777" class="label">Safety checks before first power-on</text><text x="94" y="808" class="small">1. Set the MT3608 output to exactly 5.0 V with a multimeter before attaching the ESP32.  2. Connect the ESP32 only to VIN/5V and GND — never 3V3.</text><text x="94" y="838" class="small">3. Turn the hub switch OFF while charging: TP4056 is not a load-sharing power circuit.  4. The TP4056 onboard red/blue LEDs provide actual charge/full state.</text><text x="94" y="868" class="small">5. Do not solder directly to an unprotected 18650 cell. Use a holder or a battery with welded tabs.</text>
+</svg>

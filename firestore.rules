@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ownsData() { return signedIn() && request.resource.data.ownerId == request.auth.uid; }
+    function ownsExistingData() { return signedIn() && resource.data.ownerId == request.auth.uid; }
+    function isFaculty() {
+      return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'TEACHER';
+    }
+
+    // Each Firebase user owns exactly one profile. Passwords never appear here.
+    match /users/{userId} {
+      allow create: if signedIn() && request.auth.uid == userId;
+      allow read, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /subjects/{id} { allow create: if ownsData(); allow read, update, delete: if ownsExistingData(); }
+    match /sessions/{id} { allow create: if ownsData(); allow read, update, delete: if ownsExistingData(); }
+    match /records/{id} { allow create: if ownsData(); allow read, update, delete: if ownsExistingData(); }
+    match /students/{id} { allow create: if ownsData(); allow read, update, delete: if ownsExistingData(); }
+    match /academicSettings/{id} { allow create: if ownsData(); allow read, update, delete: if ownsExistingData(); }
+
+    match /managedStudents/{email} {
+      allow read: if signedIn() && (request.auth.token.email == email || isFaculty());
+      allow create, update, delete: if isFaculty();
+    }
+
+    // Live session data lets a faculty dashboard receive real-time student
+    // check-ins while retaining private historical records per account.
+    match /liveSessions/{sessionCode} {
+      allow read: if signedIn();
+      allow create: if isFaculty() && ownsData();
+      allow update, delete: if ownsExistingData();
+      match /checkins/{studentId} {
+        allow create: if signedIn() && request.auth.uid == studentId
+          && request.resource.data.studentUid == request.auth.uid;
+        allow read: if signedIn() && (
+          request.auth.uid == studentId ||
+          get(/databases/$(database)/documents/liveSessions/$(sessionCode)).data.ownerId == request.auth.uid
+        );
+        allow update, delete: if false;
+      }
+    }
+
+    // A physical hub can be claimed by exactly one authenticated faculty account.
+    match /hubLocks/{hubId} {
+      allow create: if isFaculty() && request.resource.data.ownerId == request.auth.uid;
+      allow read: if signedIn();
+      allow update: if (ownsExistingData() ||
+        (isFaculty() && request.time - resource.data.claimedAt > duration.value(2, 'm')))
+        && request.resource.data.ownerId == request.auth.uid;
+      allow delete: if ownsExistingData();
+    }
+
+    // Old authStore documents are intentionally inaccessible.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
