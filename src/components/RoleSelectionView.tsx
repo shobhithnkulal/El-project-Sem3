@@ -430,7 +430,7 @@ export function RoleSelectionView() {
                       htmlFor="teacher-email"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Faculty RVCE Email or Approved Demo Email
+                      Faculty RVCE Email
                     </label>
                     <input
                       id="teacher-email"
@@ -534,7 +534,7 @@ export function RoleSelectionView() {
                       <span>First Time Faculty Sign In</span>
                     </div>
                     <p>
-                      Use your faculty RVCE email in the format name@rvce.edu.in, or an approved demo faculty email, and create your password below to activate your account.
+                      Use your faculty RVCE email in the format name@rvce.edu.in and create your password below to activate your account.
                     </p>
                   </div>
 
@@ -543,7 +543,7 @@ export function RoleSelectionView() {
                       htmlFor="teacher-firsttime-email"
                       className="block text-xs font-semibold text-slate-700 mb-1.5"
                     >
-                      Faculty RVCE Email or Approved Demo Email *
+                      Faculty RVCE Email *
                     </label>
                     <input
                       id="teacher-firsttime-email"
